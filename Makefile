@@ -21,7 +21,7 @@ NAME =	myworld
 all:	$(NAME)
 
 $(NAME):	$(OBJ)
-	gcc -o $(NAME) $(OBJ) -I ./include	-l csfml-system -l csfml-window -l csfml-graphics -l csfml-audio -l csfml-network \
+	gcc -o $(NAME) $(OBJ) -I ./include	-l csfml-system -l csfml-window -l csfml-graphics -l csfml-audio -l csfml-network -g3\
 
 cleantest:
 	rm -f *.gcno

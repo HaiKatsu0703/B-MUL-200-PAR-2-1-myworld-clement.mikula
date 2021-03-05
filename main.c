@@ -24,11 +24,16 @@ sfVector2f project_iso_point(int x, int y, int z)
 
 sfVector2f **create_2d_map(int **threedmap)
 {
-    int x = 0;
-    int y = 0;
+    sfVector2f **twod_map = malloc(sizeof(sfVector2f *) * MAP_X + 1);
 
-    for (int i = 0; i != MAP_Y; i++)
-        project_iso_point(x, y, threedmap[x][y]);
+    for (int i = 0; i < MAP_X; i++)
+        twod_map[i] = malloc(sizeof(sfVector2f) * MAP_Y + 1);
+
+    for (int y = 0; y < MAP_Y; y++)
+        for (int x = 0; x != MAP_X; x++)
+            twod_map[y][x] = project_iso_point(x, y, threedmap[x][y]);
+
+    return twod_map;
 }
 
 void view_map(map_t *map)
@@ -43,22 +48,27 @@ void view_map(map_t *map)
     printf("\n");
 }
 
-sfVertexArray *create_line(sfVector2f *point1, sfVector2f *point2)
+sfVertexArray *create_line(sfVector2f point1, sfVector2f point2)
 {
     sfVertexArray *vertex_array = sfVertexArray_create();
-    sfVertex vertex1 = {.position = *point1, .color = sfWhite};
-    sfVertex vertex2 = {.position = *point2, .color = sfWhite};
+    sfVertex vertex1 = {.position = point1, .color = sfWhite};
+    sfVertex vertex2 = {.position = point2, .color = sfWhite};
     sfVertexArray_append(vertex_array, vertex1);
     sfVertexArray_append(vertex_array, vertex2);
     sfVertexArray_setPrimitiveType(vertex_array, sfLinesStrip);
     return (vertex_array);
 }
 
-/*
 int draw_2d_map(sfRenderWindow *window, sfVector2f **twod_map)
 {
-    create_line();
-}*/
+    for (int i = 0; i < MAP_Y; i++) {
+        for (int j = 0; j < MAP_X; j++) {
+            create_line(twod_map[i][j], twod_map[i][j + 1]);
+            create_line(twod_map[i][j], twod_map[i + 1][j]);
+            //create_line(twod_map[i][j], twod_map[i + 1][j]);
+        }
+    }
+}
 
 sfRenderWindow *create_window(char *windowname)
 {
@@ -72,35 +82,42 @@ sfRenderWindow *create_window(char *windowname)
 void poll_event(game_t *game, sfEvent event)
 {
     while (sfRenderWindow_pollEvent(game->window, &event))
-        {
-            if (event.type == sfEvtClosed)
-                sfRenderWindow_close(game->window);
-        }
+    {
+        if (event.type == sfEvtClosed)
+            sfRenderWindow_close(game->window);
+    }
 }
 
-void game_loop(game_t *game)
+void draw_map(game_t *game, sfVector2f **twod_map)
+{
+    draw_2d_map(game->window, twod_map);
+}
+
+void game_loop(game_t *game, sfVector2f **twod_map)
 {
     while (sfRenderWindow_isOpen(game->window))
     {
         sfRenderWindow_clear(game->window, sfBlack);
         poll_event(game, game->event);
+        draw_map(game, twod_map);
         sfRenderWindow_display(game->window);
     }
 }
 
 void init_map(map_t *map)
 {
-    int **base_map = malloc(sizeof(int*) * MAP_X);
+    int **base_map = malloc(sizeof(int *) * MAP_X);
     for (int i = 0; i < MAP_X; i++)
         base_map[i] = malloc(sizeof(int) * MAP_Y);
 
-    /*base_map[MAP_X][MAP_Y] = {
-        {00, 00, 00, 00, 00},
-        {00, 00, 00, 00, 00},
-        {00, 00, 00, 00, 00},
-        {00, 00, 00, 00, 00},
-        {00, 00, 00, 00, 00}
-    };*/
+    for (int i = 0; i < MAP_Y; i++)
+    {
+        for (int j = 0; j < MAP_X; j++)
+        {
+            base_map[i][j] = 0;
+        }
+
+    }
     map->map = base_map;
 }
 
@@ -114,7 +131,8 @@ void game()
     view_map(&map);
 
     game.window = create_window("My_World");
-    game_loop(&game);
+    sfVector2f **twod_map = create_2d_map(map.map);
+    game_loop(&game, twod_map);
 }
 
 int main(int argc, char const *argv[])
