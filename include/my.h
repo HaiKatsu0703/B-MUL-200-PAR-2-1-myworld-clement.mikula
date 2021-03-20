@@ -9,24 +9,16 @@
 #include <SFML/Audio.h>
 #include <SFML/Window.h>
 #include <SFML/System.h>
+
 #include <unistd.h>
-
-#include <SFML/System/Vector2.h>
-#include <SFML/System/Export.h>
-#include <SFML/System/Time.h>
-#include <SFML/System/Types.h>
-
 #include <math.h>
-
 #include <stdio.h>
-
 #include <stdlib.h>
 #include <string.h>
 
-
 typedef struct map_s
 {
-    int **map;
+    sfVector2f **map;
     int x;
     int y;
 } map_t;
@@ -43,4 +35,6 @@ typedef struct game_s {
     object_t character;
     sfClock *clock;
     sfEvent event;
+    int **int_map;
+    sfVector2f **map;
 } game_t;

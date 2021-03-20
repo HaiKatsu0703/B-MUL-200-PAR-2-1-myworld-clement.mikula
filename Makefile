@@ -6,7 +6,7 @@
 ##
 
 
-CFLAGS		=	-I include -L lib/my -lmy -Wall -Wextra
+CFLAGS		=	-I include -L lib/my -lmy -Wall -Wextra -g3
 
 CTEST = --coverage -lcriterion
 
@@ -16,7 +16,7 @@ OBJ	=	$(SRC:.c=.o)
 
 SRC_RUN_TEST =  tests/tests.c
 
-NAME =	myworld
+NAME =	my_world
 
 all:	$(NAME)
 
