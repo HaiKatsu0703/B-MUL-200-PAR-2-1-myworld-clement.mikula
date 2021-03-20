@@ -36,5 +36,8 @@ typedef struct game_s {
     sfClock *clock;
     sfEvent event;
     int **int_map;
+    object_t blue_buttons;
+    object_t green_buttons;
+    object_t yellow_buttons;
     sfVector2f **map;
 } game_t;

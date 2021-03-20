@@ -15,6 +15,30 @@
 #define TRANS_X 960
 #define TRANS_Y 50
 
+///////////////////////////////////////////////////////////////////////////////
+
+void create_sprite(object_t *object, char *filepath, sfVector2f scale)
+{
+    object->sprite = sfSprite_create();
+    object->texture = sfTexture_createFromFile(filepath, NULL);
+    sfSprite_setTexture(object->sprite, object->texture, sfTrue);
+    sfSprite_setScale(object->sprite, scale);
+}
+
+void click_blue_button(sfEvent event, game_t *game)
+{
+    if (event.type == sfEvtMouseButtonPressed)
+    {
+        sfVector2f spritepos = sfSprite_getPosition(game->blue_buttons.sprite);
+        sfVector2i mouse = sfMouse_getPositionRenderWindow(game->window);
+        if (mouse.x >= spritepos.x && mouse.x <= spritepos.x + 100 &&
+            mouse.y >= spritepos.y && mouse.y <= spritepos.y + 100)
+            sfSprite_move(game->blue_buttons.sprite, (sfVector2f){0, -1000});
+    }
+}
+
+///////////////////////////////////////////////////////////////////////////////
+
 void move_vertex_up(game_t *game)
 {
     for (int i = 0; i < MAP_X; i++) {
@@ -137,13 +161,26 @@ sfVector2f **create_map(int **map)
             d2_map[y][x] = project_iso_point(x * 64, y * 64, map[y][x]);
     return d2_map;
 }
-//
 
+
+void create_button(object_t *button, char *filepath, int x, int y)
+{
+    button->rect = (sfIntRect){0, 0, 49, 49};
+    create_sprite(button, filepath, (sfVector2f){2, 2});
+    sfSprite_setTextureRect(button->sprite, button->rect);
+    sfSprite_move(button->sprite, (sfVector2f){x, y});
+}
+
+//
 void game_loop(game_t *game)
 {
     game->clock = sfClock_create();
     sfTime time;
     float seconds = 0;
+
+    create_button(&game->blue_buttons, "assets/blue_button06.png", 1600, 500);
+    create_button(&game->green_buttons, "assets/green_button06.png", 1600, 625);
+    create_button(&game->yellow_buttons, "assets/yellow_button06.png", 1600, 750);
 
     game->window = create_window("my world");
     game->int_map = create_2d_map();
@@ -155,12 +192,18 @@ void game_loop(game_t *game)
         game->map = create_map(game->int_map);
         draw_map(game->window, game->map);
 
+        sfRenderWindow_drawSprite(game->window, game->blue_buttons.sprite, NULL); //
+        sfRenderWindow_drawSprite(game->window, game->green_buttons.sprite , NULL); //
+        sfRenderWindow_drawSprite(game->window, game->yellow_buttons.sprite, NULL); //
+
         while (sfRenderWindow_pollEvent(game->window, &game->event))
             if (game->event.type == sfEvtClosed)
                 sfRenderWindow_close(game->window);
 
         if (seconds > 0.016)
         {
+            click_blue_button(game->event, game);
+            //if (game->blue_buttons.rect.)
             if (sfMouse_isButtonPressed(sfMouseRight))
                 move_vertex_down(game);
             if (sfMouse_isButtonPressed(sfMouseLeft))
