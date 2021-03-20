@@ -15,6 +15,9 @@
 #define TRANS_X 960
 #define TRANS_Y 50
 
+void create_button(object_t *button, char *filepath, int x, int y);
+void move_vertex_random(game_t *game);
+
 ///////////////////////////////////////////////////////////////////////////////
 
 void create_sprite(object_t *object, char *filepath, sfVector2f scale)
@@ -33,44 +36,96 @@ void click_blue_button(sfEvent event, game_t *game)
         sfVector2i mouse = sfMouse_getPositionRenderWindow(game->window);
         if (mouse.x >= spritepos.x && mouse.x <= spritepos.x + 100 &&
             mouse.y >= spritepos.y && mouse.y <= spritepos.y + 100)
-            sfSprite_move(game->blue_buttons.sprite, (sfVector2f){0, -1000});
+        {
+            //sfSprite_move(game->blue_buttons.sprite, (sfVector2f){0, -1000});
+            move_vertex_random(game);
+            //sfSprite_move(game->blue_buttons.sprite, (sfVector2f){0, +1000});
+        }
+    }
+    sfClock_restart(game->clock);
+}
+
+void click_green_button(sfEvent event, game_t *game)
+{
+    if (event.type == sfEvtMouseButtonPressed)
+    {
+        sfVector2f spritepos = sfSprite_getPosition(game->green_buttons.sprite);
+        sfVector2i mouse = sfMouse_getPositionRenderWindow(game->window);
+        if (mouse.x >= spritepos.x && mouse.x <= spritepos.x + 100 &&
+            mouse.y >= spritepos.y && mouse.y <= spritepos.y + 100)
+            move_vertex_random(game);
+        //sfSprite_move(game->green_buttons.sprite, (sfVector2f){0, -1000});
+    }
+}
+
+void click_yellow_button(sfEvent event, game_t *game)
+{
+    if (event.type == sfEvtMouseButtonPressed)
+    {
+        sfVector2f spritepos = sfSprite_getPosition(game->yellow_buttons.sprite);
+        sfVector2i mouse = sfMouse_getPositionRenderWindow(game->window);
+        if (mouse.x >= spritepos.x && mouse.x <= spritepos.x + 100 &&
+            mouse.y >= spritepos.y && mouse.y <= spritepos.y + 100)
+            move_vertex_random(game);
+        // sfSprite_move(game->yellow_buttons.sprite, (sfVector2f){0, -1000});
     }
 }
 
 ///////////////////////////////////////////////////////////////////////////////
 
-void move_vertex_up(game_t *game)
+void move_vertex_random(game_t *game)
 {
-    for (int i = 0; i < MAP_X; i++) {
-        for (int j = 0; j < MAP_Y; j++) {
-            if (sfMouse_getPositionRenderWindow(game->window).x < (game->map[i][j].x + TRANS_X + 20) && sfMouse_getPositionRenderWindow(game->window).x > (game->map[i][j].x + TRANS_X - 20) && sfMouse_getPositionRenderWindow(game->window).y < (game->map[i][j].y + TRANS_Y + 20) && sfMouse_getPositionRenderWindow(game->window).y > (game->map[i][j].y + TRANS_Y - 20)) {
-                game->int_map[i][j] += 10;
-            }
+    for (int i = 0; i < MAP_X; i++)
+    {
+        for (int j = 0; j < MAP_Y; j++)
+        {
+            game->int_map[i][j] = rand() % 100;
         }
     }
     sfClock_restart(game->clock);
+}
+
+void move_vertex_up(game_t *game)
+{
+    for (int i = 0; i < MAP_X; i++)
+    {
+        for (int j = 0; j < MAP_Y; j++)
+        {
+            if (sfMouse_getPositionRenderWindow(game->window).x < (game->map[i][j].x + TRANS_X + 20) && sfMouse_getPositionRenderWindow(game->window).x > (game->map[i][j].x + TRANS_X - 20) && sfMouse_getPositionRenderWindow(game->window).y < (game->map[i][j].y + TRANS_Y + 20) && sfMouse_getPositionRenderWindow(game->window).y > (game->map[i][j].y + TRANS_Y - 20))
+            {
+                game->int_map[i][j] += 10;
+                sfClock_restart(game->clock);
+            }
+        }
+    }
 }
 
 void move_tiles_up(game_t *game)
 {
-    for (int i = 0; i < MAP_X - 1; i++) {
-        for (int j = 0; j < MAP_Y - 1; j++) {
-            if (sfMouse_getPositionRenderWindow(game->window).x < (game->map[i][j].x + TRANS_X + 20) && sfMouse_getPositionRenderWindow(game->window).x > (game->map[i][j].x + TRANS_X - 20) && sfMouse_getPositionRenderWindow(game->window).y < (game->map[i][j].y + TRANS_Y + 20) && sfMouse_getPositionRenderWindow(game->window).y > (game->map[i][j].y + TRANS_Y - 20)) {
+    for (int i = 0; i < MAP_X - 1; i++)
+    {
+        for (int j = 0; j < MAP_Y - 1; j++)
+        {
+            if (sfMouse_getPositionRenderWindow(game->window).x < (game->map[i][j].x + TRANS_X + 20) && sfMouse_getPositionRenderWindow(game->window).x > (game->map[i][j].x + TRANS_X - 20) && sfMouse_getPositionRenderWindow(game->window).y < (game->map[i][j].y + TRANS_Y + 20) && sfMouse_getPositionRenderWindow(game->window).y > (game->map[i][j].y + TRANS_Y - 20))
+            {
                 game->int_map[i][j] += 10;
                 game->int_map[i + 1][j] += 10;
                 game->int_map[i][j + 1] += 10;
                 game->int_map[i + 1][j + 1] += 10;
+                sfClock_restart(game->clock);
             }
         }
     }
-    sfClock_restart(game->clock);
 }
 
 void move_vertex_down(game_t *game)
 {
-    for (int i = 0; i < MAP_X; i++) {
-        for (int j = 0; j < MAP_Y; j++) {
-            if (sfMouse_getPositionRenderWindow(game->window).x < (game->map[i][j].x + TRANS_X + 100) && sfMouse_getPositionRenderWindow(game->window).x > (game->map[i][j].x + TRANS_X - 100) && sfMouse_getPositionRenderWindow(game->window).y < (game->map[i][j].y + TRANS_Y + 100) && sfMouse_getPositionRenderWindow(game->window).y > (game->map[i][j].y + TRANS_Y - 100)) {
+    for (int i = 0; i < MAP_X; i++)
+    {
+        for (int j = 0; j < MAP_Y; j++)
+        {
+            if (sfMouse_getPositionRenderWindow(game->window).x < (game->map[i][j].x + TRANS_X + 100) && sfMouse_getPositionRenderWindow(game->window).x > (game->map[i][j].x + TRANS_X - 100) && sfMouse_getPositionRenderWindow(game->window).y < (game->map[i][j].y + TRANS_Y + 100) && sfMouse_getPositionRenderWindow(game->window).y > (game->map[i][j].y + TRANS_Y - 100))
+            {
                 if (game->int_map[i][j] > 10)
                     game->int_map[i][j] -= 5;
                 if (game->int_map[i][j] > 0)
@@ -80,10 +135,10 @@ void move_vertex_down(game_t *game)
                     game->int_map[i][j] += 5;
                 else if (game->int_map[i][j] < 0)
                     game->int_map[i][j] += 1;
+                sfClock_restart(game->clock);
             }
         }
     }
-    sfClock_restart(game->clock);
 }
 
 //
@@ -107,8 +162,10 @@ sfVertexArray *create_line(sfVector2f pos1, sfVector2f pos2)
 //
 void draw_map(sfRenderWindow *window, sfVector2f **map)
 {
-    for (int y = 0; y < MAP_Y - 1; y++) {
-        for (int x = 0; x < MAP_X - 1; x++) {
+    for (int y = 0; y < MAP_Y - 1; y++)
+    {
+        for (int x = 0; x < MAP_X - 1; x++)
+        {
             sfRenderWindow_drawVertexArray(window, create_line(map[y][x], map[y][x + 1]), NULL);
             sfRenderWindow_drawVertexArray(window, create_line(map[y][x], map[y + 1][x]), NULL);
             sfRenderWindow_drawVertexArray(window, create_line(map[MAP_Y - 1][x], map[MAP_Y - 1][x + 1]), NULL);
@@ -143,8 +200,8 @@ sfVector2f project_iso_point(int x, int y, int z)
 {
     sfVector2f d_point;
 
-    d_point.x = cos (ANGLE_X * M_PI / 180) * x - cos (ANGLE_X * M_PI / 180) * y;
-    d_point.y = sin (ANGLE_Y * M_PI / 180) * y + sin (ANGLE_Y * M_PI / 180) * x - z;
+    d_point.x = cos(ANGLE_X * M_PI / 180) * x - cos(ANGLE_X * M_PI / 180) * y;
+    d_point.y = sin(ANGLE_Y * M_PI / 180) * y + sin(ANGLE_Y * M_PI / 180) * x - z;
     return d_point;
 }
 //
@@ -161,7 +218,6 @@ sfVector2f **create_map(int **map)
             d2_map[y][x] = project_iso_point(x * 64, y * 64, map[y][x]);
     return d2_map;
 }
-
 
 void create_button(object_t *button, char *filepath, int x, int y)
 {
@@ -182,6 +238,10 @@ void game_loop(game_t *game)
     create_button(&game->green_buttons, "assets/green_button06.png", 1600, 625);
     create_button(&game->yellow_buttons, "assets/yellow_button06.png", 1600, 750);
 
+    //create_button(&game->blue_buttons_click, "assets/blue_button07.png", 1600, 500);
+    //create_button(&game->green_buttons_click, "assets/green_button07.png", 1600, 625);
+    //create_button(&game->yellow_buttons_click, "assets/yellow_button07.png", 1600, 750);
+
     game->window = create_window("my world");
     game->int_map = create_2d_map();
 
@@ -192,18 +252,27 @@ void game_loop(game_t *game)
         game->map = create_map(game->int_map);
         draw_map(game->window, game->map);
 
-        sfRenderWindow_drawSprite(game->window, game->blue_buttons.sprite, NULL); //
-        sfRenderWindow_drawSprite(game->window, game->green_buttons.sprite , NULL); //
+        //sfRenderWindow_drawSprite(game->window, game->blue_buttons_click.sprite, NULL);   //
+        //sfRenderWindow_drawSprite(game->window, game->green_buttons_click.sprite, NULL);  //
+        //sfRenderWindow_drawSprite(game->window, game->yellow_buttons_click.sprite, NULL); //
+
+        sfRenderWindow_drawSprite(game->window, game->blue_buttons.sprite, NULL);   //
+        sfRenderWindow_drawSprite(game->window, game->green_buttons.sprite, NULL);  //
         sfRenderWindow_drawSprite(game->window, game->yellow_buttons.sprite, NULL); //
 
         while (sfRenderWindow_pollEvent(game->window, &game->event))
             if (game->event.type == sfEvtClosed)
                 sfRenderWindow_close(game->window);
 
-        if (seconds > 0.016)
+        if (seconds > 0.01)
         {
             click_blue_button(game->event, game);
-            //if (game->blue_buttons.rect.)
+            click_green_button(game->event, game);
+            click_yellow_button(game->event, game);
+        }
+
+        if (seconds > 0.016)
+        {
             if (sfMouse_isButtonPressed(sfMouseRight))
                 move_vertex_down(game);
             if (sfMouse_isButtonPressed(sfMouseLeft))

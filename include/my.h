@@ -39,5 +39,8 @@ typedef struct game_s {
     object_t blue_buttons;
     object_t green_buttons;
     object_t yellow_buttons;
+    object_t blue_buttons_click;
+    object_t green_buttons_click;
+    object_t yellow_buttons_click;
     sfVector2f **map;
 } game_t;

@@ -1,9 +1,18 @@
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+#include "my.h"
+
+#define MAP_X 13
+#define MAP_Y 13
+#define ANGLE_X 45
+#define ANGLE_Y 35
+
+#define TRANS_X 960
+#define TRANS_Y 50
 
 #include <stdio.h>
 
-static int SEED = 0;
+static int SEED = 1;
 
 static int hash[] = {208,34,231,213,32,248,233,56,161,78,24,140,71,48,140,254,245,255,247,247,40,
                      185,248,251,245,28,124,204,204,76,36,1,107,28,234,163,202,224,245,128,167,204,
@@ -86,7 +95,7 @@ main(int argc, char *argv[])
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-void move_vertex_up(game_t *game)
+void move_vertex_perlin(game_t *game)
 {
     for (int i = 0; i < MAP_X; i++)
     {
@@ -99,11 +108,11 @@ void move_vertex_up(game_t *game)
             //game->int_map[i][j] += rand() % 10;
             //perlin2d();
             /*game->map[i][j].x = */
-            printf("tu clique\n");
+            //printf("tu clique\n");
             //random = (float)(rand() % 5);
             game->int_map[i][j] = perlin2d(i, j, 0.1, 4) * 750; //4
             game->int_map[i][j] -= 500;
-            printf("random = %f    x = %d, y = %d\n", game->map[i][j].x, i, j);
+            //printf("random = %f    x = %d, y = %d\n", game->map[i][j].x, i, j);
 
             //game->map[i][j].x = x;
             //game->map[i][j].y = y;
