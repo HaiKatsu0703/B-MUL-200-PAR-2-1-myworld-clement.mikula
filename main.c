@@ -9,22 +9,17 @@
 
 #define MAP_X 13
 #define MAP_Y 13
-#define ANGLE_X 45 // 45
-#define ANGLE_Y 35 // 35
+#define ANGLE_X 45
+#define ANGLE_Y 35
 
 #define TRANS_X 960
 #define TRANS_Y 50
 
 void move_vertex_up(game_t *game)
 {
-    for (int i = 0; i < MAP_X; i++)
-    {
-
-        for (int j = 0; j < MAP_Y; j++)
-        {
-            if (sfMouse_getPositionRenderWindow(game->window).x < (game->map[i][j].x + TRANS_X + 20) && sfMouse_getPositionRenderWindow(game->window).x > (game->map[i][j].x + TRANS_X - 20) && sfMouse_getPositionRenderWindow(game->window).y < (game->map[i][j].y + TRANS_Y + 20) && sfMouse_getPositionRenderWindow(game->window).y > (game->map[i][j].y + TRANS_Y - 20))
-            {
-                printf("tu clique\n");
+    for (int i = 0; i < MAP_X; i++) {
+        for (int j = 0; j < MAP_Y; j++) {
+            if (sfMouse_getPositionRenderWindow(game->window).x < (game->map[i][j].x + TRANS_X + 20) && sfMouse_getPositionRenderWindow(game->window).x > (game->map[i][j].x + TRANS_X - 20) && sfMouse_getPositionRenderWindow(game->window).y < (game->map[i][j].y + TRANS_Y + 20) && sfMouse_getPositionRenderWindow(game->window).y > (game->map[i][j].y + TRANS_Y - 20)) {
                 game->int_map[i][j] += 10;
             }
         }
@@ -34,12 +29,9 @@ void move_vertex_up(game_t *game)
 
 void move_tiles_up(game_t *game)
 {
-    for (int i = 0; i < MAP_X - 1; i++)
-    {
-        for (int j = 0; j < MAP_Y - 1; j++)
-        {
-            if (sfMouse_getPositionRenderWindow(game->window).x < (game->map[i][j].x + TRANS_X + 20) && sfMouse_getPositionRenderWindow(game->window).x > (game->map[i][j].x + TRANS_X - 20) && sfMouse_getPositionRenderWindow(game->window).y < (game->map[i][j].y + TRANS_Y + 20) && sfMouse_getPositionRenderWindow(game->window).y > (game->map[i][j].y + TRANS_Y - 20))
-            {
+    for (int i = 0; i < MAP_X - 1; i++) {
+        for (int j = 0; j < MAP_Y - 1; j++) {
+            if (sfMouse_getPositionRenderWindow(game->window).x < (game->map[i][j].x + TRANS_X + 20) && sfMouse_getPositionRenderWindow(game->window).x > (game->map[i][j].x + TRANS_X - 20) && sfMouse_getPositionRenderWindow(game->window).y < (game->map[i][j].y + TRANS_Y + 20) && sfMouse_getPositionRenderWindow(game->window).y > (game->map[i][j].y + TRANS_Y - 20)) {
                 game->int_map[i][j] += 10;
                 game->int_map[i + 1][j] += 10;
                 game->int_map[i][j + 1] += 10;
@@ -49,14 +41,12 @@ void move_tiles_up(game_t *game)
     }
     sfClock_restart(game->clock);
 }
+
 void move_vertex_down(game_t *game)
 {
-    for (int i = 0; i < MAP_X; i++)
-    {
-        for (int j = 0; j < MAP_Y; j++)
-        {
-            if (sfMouse_getPositionRenderWindow(game->window).x < (game->map[i][j].x + TRANS_X + 100) && sfMouse_getPositionRenderWindow(game->window).x > (game->map[i][j].x + TRANS_X - 100) && sfMouse_getPositionRenderWindow(game->window).y < (game->map[i][j].y + TRANS_Y + 100) && sfMouse_getPositionRenderWindow(game->window).y > (game->map[i][j].y + TRANS_Y - 100))
-            {
+    for (int i = 0; i < MAP_X; i++) {
+        for (int j = 0; j < MAP_Y; j++) {
+            if (sfMouse_getPositionRenderWindow(game->window).x < (game->map[i][j].x + TRANS_X + 100) && sfMouse_getPositionRenderWindow(game->window).x > (game->map[i][j].x + TRANS_X - 100) && sfMouse_getPositionRenderWindow(game->window).y < (game->map[i][j].y + TRANS_Y + 100) && sfMouse_getPositionRenderWindow(game->window).y > (game->map[i][j].y + TRANS_Y - 100)) {
                 if (game->int_map[i][j] > 10)
                     game->int_map[i][j] -= 5;
                 if (game->int_map[i][j] > 0)
@@ -73,49 +63,45 @@ void move_vertex_down(game_t *game)
 }
 
 //
-sfVertexArray *create_line(sfVector2f point1, sfVector2f point2, int x_dec, int y_dec)
+sfVertexArray *create_line(sfVector2f pos1, sfVector2f pos2)
 {
     sfVertexArray *vertex_array = sfVertexArray_create();
-    sfVertex vertex1 = {.position = point1, .color = sfWhite};
-    sfVertex vertex2 = {.position = point2, .color = sfWhite};
+    sfVertex start = {.position = pos1, .color = sfWhite};
+    sfVertex end = {.position = pos2, .color = sfWhite};
 
-    vertex1.position.x += x_dec;
-    vertex1.position.y += y_dec;
-    vertex2.position.x += x_dec;
-    vertex2.position.y += y_dec;
-    sfVertexArray_append(vertex_array, vertex1);
-    sfVertexArray_append(vertex_array, vertex2);
+    start.position.x += TRANS_X;
+    start.position.y += TRANS_Y;
+    end.position.x += TRANS_X;
+    end.position.y += TRANS_Y;
+    sfVertexArray_append(vertex_array, start);
+    sfVertexArray_append(vertex_array, end);
     sfVertexArray_setPrimitiveType(vertex_array, sfLinesStrip);
     return (vertex_array);
 }
 //
 
 //
-void draw_2d_map(sfRenderWindow *window, sfVector2f **d2_map, int x_dec, int y_dec)
+void draw_map(sfRenderWindow *window, sfVector2f **map)
 {
-    sfRenderWindow_clear(window, sfBlack);
-    for (int y = 0; y < MAP_Y - 1; y++)
-    {
-        for (int x = 0; x < MAP_X - 1; x++)
-        {
-            sfRenderWindow_drawVertexArray(window, create_line(d2_map[y][x], d2_map[y][x + 1], x_dec, y_dec), NULL);
-            sfRenderWindow_drawVertexArray(window, create_line(d2_map[y][x], d2_map[y + 1][x], x_dec, y_dec), NULL);
+    for (int y = 0; y < MAP_Y - 1; y++) {
+        for (int x = 0; x < MAP_X - 1; x++) {
+            sfRenderWindow_drawVertexArray(window, create_line(map[y][x], map[y][x + 1]), NULL);
+            sfRenderWindow_drawVertexArray(window, create_line(map[y][x], map[y + 1][x]), NULL);
+            sfRenderWindow_drawVertexArray(window, create_line(map[MAP_Y - 1][x], map[MAP_Y - 1][x + 1]), NULL);
         }
-        sfRenderWindow_drawVertexArray(window, create_line(d2_map[y][MAP_X - 1], d2_map[y + 1][MAP_X - 1], x_dec, y_dec), NULL);
+        sfRenderWindow_drawVertexArray(window, create_line(map[y][MAP_X - 1], map[y + 1][MAP_X - 1]), NULL);
     }
-    for (int x = 0; x < MAP_X - 1; x++)
-        sfRenderWindow_drawVertexArray(window, create_line(d2_map[MAP_Y - 1][x], d2_map[MAP_Y - 1][x + 1], x_dec, y_dec), NULL);
 }
 //
 
 //
-int **create_map(void)
+int **create_2d_map(void)
 {
-    int **map = malloc(MAP_Y * sizeof(int *));
+    int **base_map = malloc(MAP_Y * sizeof(int *));
 
     for (int i = 0; i < MAP_Y; i++)
-        map[i] = calloc(MAP_X, sizeof(int));
-    return map;
+        base_map[i] = calloc(MAP_X, sizeof(int));
+    return base_map;
 }
 //
 
@@ -131,16 +117,16 @@ sfRenderWindow *create_window(char *windowname)
 //
 sfVector2f project_iso_point(int x, int y, int z)
 {
-    sfVector2f d2_point;
+    sfVector2f d_point;
 
-    d2_point.x = cos(ANGLE_X * M_PI / 180) * x - cos(ANGLE_X * M_PI / 180) * y;
-    d2_point.y = sin(ANGLE_Y * M_PI / 180) * y + sin(ANGLE_Y * M_PI / 180) * x - z;
-    return d2_point;
+    d_point.x = cos (ANGLE_X * M_PI / 180) * x - cos (ANGLE_X * M_PI / 180) * y;
+    d_point.y = sin (ANGLE_Y * M_PI / 180) * y + sin (ANGLE_Y * M_PI / 180) * x - z;
+    return d_point;
 }
 //
 
 //
-sfVector2f **create_2d_map(int **map)
+sfVector2f **create_map(int **map)
 {
     sfVector2f **d2_map = malloc((MAP_Y + 1) * sizeof(sfVector2f *));
 
@@ -148,9 +134,7 @@ sfVector2f **create_2d_map(int **map)
         d2_map[i] = malloc(MAP_X * sizeof(sfVector2f));
     for (int y = 0; y < MAP_Y; y++)
         for (int x = 0; x < MAP_X; x++)
-        {
             d2_map[y][x] = project_iso_point(x * 64, y * 64, map[y][x]);
-        }
     return d2_map;
 }
 //
@@ -162,14 +146,14 @@ void game_loop(game_t *game)
     float seconds = 0;
 
     game->window = create_window("my world");
-    game->int_map = create_map();
+    game->int_map = create_2d_map();
 
     while (sfRenderWindow_isOpen(game->window))
     {
         sfRenderWindow_clear(game->window, sfBlack);
 
-        game->map = create_2d_map(game->int_map);
-        draw_2d_map(game->window, game->map, TRANS_X, TRANS_Y);
+        game->map = create_map(game->int_map);
+        draw_map(game->window, game->map);
 
         while (sfRenderWindow_pollEvent(game->window, &game->event))
             if (game->event.type == sfEvtClosed)
