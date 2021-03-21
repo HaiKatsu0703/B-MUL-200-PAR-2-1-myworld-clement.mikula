@@ -10,7 +10,15 @@ CFLAGS		=	-I include -L lib/my -lmy -Wall -Wextra -g3
 
 CTEST = --coverage -lcriterion
 
-SRC =	main.c
+SRC =	main.c	\
+		src/button.c	\
+		src/animations.c	\
+		src/line.c	\
+		src/map.c	\
+		src/initialisation.c	\
+		src/events.c	\
+		src/game_help.c	\
+		src/game_loop.c
 
 OBJ	=	$(SRC:.c=.o)
 
