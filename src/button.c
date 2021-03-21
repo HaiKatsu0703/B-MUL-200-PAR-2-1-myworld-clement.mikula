@@ -34,26 +34,38 @@ void click_blue_button(sfEvent event, game_t *game)
 
 void click_green_button(sfEvent event, game_t *game)
 {
-    if (event.type == sfEvtMouseButtonPressed) {
-        sfVector2f spritepos = sfSprite_getPosition
-        (game->green_buttons.sprite);
-        sfVector2i mouse = sfMouse_getPositionRenderWindow(game->window);
-        if (mouse.x >= spritepos.x && mouse.x <= spritepos.x + 100 &&
-            mouse.y >= spritepos.y && mouse.y <= spritepos.y + 100)
+    sfVector2f spritepos = sfSprite_getPosition
+    (game->green_buttons.sprite);
+    sfVector2i mouse = sfMouse_getPositionRenderWindow(game->window);
+    if (mouse.x >= spritepos.x && mouse.x <= spritepos.x + 100 &&
+            mouse.y >= spritepos.y && mouse.y <= spritepos.y + 100) {
+        sfSprite_setTexture(game->green_buttons.sprite, 
+        sfTexture_createFromFile("assets/green_button07.png", NULL), 0);
+        if (event.type == sfEvtMouseButtonPressed)
             move_vertex_random(game);
     }
+    else
+        sfSprite_setTexture(game->green_buttons.sprite, 
+        sfTexture_createFromFile("assets/green_button06.png", NULL), 0);
+    sfClock_restart(game->clock);
 }
 
 void click_yellow_button(sfEvent event, game_t *game)
 {
-    if (event.type == sfEvtMouseButtonPressed) {
-        sfVector2f spritepos = sfSprite_getPosition
-        (game->yellow_buttons.sprite);
-        sfVector2i mouse = sfMouse_getPositionRenderWindow(game->window);
-        if (mouse.x >= spritepos.x && mouse.x <= spritepos.x + 100 &&
-            mouse.y >= spritepos.y && mouse.y <= spritepos.y + 100)
+    sfVector2f spritepos = sfSprite_getPosition
+    (game->yellow_buttons.sprite);
+    sfVector2i mouse = sfMouse_getPositionRenderWindow(game->window);
+    if (mouse.x >= spritepos.x && mouse.x <= spritepos.x + 100 &&
+        mouse.y >= spritepos.y && mouse.y <= spritepos.y + 100) {
+        sfSprite_setTexture(game->yellow_buttons.sprite, 
+        sfTexture_createFromFile("assets/yellow_button07.png", NULL), 0);
+        if (event.type == sfEvtMouseButtonPressed)
             move_vertex_reset(game);
     }
+    else
+        sfSprite_setTexture(game->yellow_buttons.sprite, 
+        sfTexture_createFromFile("assets/yellow_button06.png", NULL), 0);
+    sfClock_restart(game->clock);
 }
 
 void create_sprite(object_t *object, char *filepath, sfVector2f scale)
