@@ -7,12 +7,21 @@
 
 #include "my.h"
 
+int **clear_bytes(int **base_map)
+{
+    for (int i = 0; i < MAP_Y; i++)
+        for (int j = 0; j < MAP_X; j++)
+            base_map[i][j] = 0;
+    return base_map;
+}
+
 int **create_2d_map(void)
 {
     int **base_map = malloc(MAP_Y * sizeof(int *));
 
     for (int i = 0; i < MAP_Y; i++)
-        base_map[i] = calloc(MAP_X, sizeof(int));
+        base_map[i] = malloc(sizeof(int) * MAP_X);
+    base_map = clear_bytes(base_map);
     return base_map;
 }
 

@@ -34,5 +34,5 @@ void draw_sprite(game_t *game)
 {
     sfRenderWindow_drawSprite(game->window, game->blue_buttons.sprite, NULL);
     sfRenderWindow_drawSprite(game->window, game->green_buttons.sprite, NULL);
-    sfRenderWindow_drawSprite(game->window, game->yellow_buttons.sprite, NULL); 
+    sfRenderWindow_drawSprite(game->window, game->yellow_buttons.sprite, NULL);
 }
