@@ -11,11 +11,11 @@ void initialisation(game_t *game)
 {
     game->clock = sfClock_create();
     create_button(&game->blue_buttons, "assets/blue_button06.png",
-     1600, 500);
+    1600, 500);
     create_button(&game->green_buttons, "assets/green_button06.png",
-     1600, 625);
+    1600, 625);
     create_button(&game->yellow_buttons, "assets/yellow_button06.png",
-     1600, 750);
+    1600, 750);
     game->window = create_window("my world");
     game->int_map = create_2d_map();
 }
@@ -24,7 +24,7 @@ sfRenderWindow *create_window(char *windowname)
 {
     sfVideoMode mode = {1920, 1080, 32};
     sfRenderWindow *window = sfRenderWindow_create(mode, windowname,
-     sfResize | sfClose, NULL);
+    sfResize | sfClose, NULL);
 
     sfRenderWindow_setVerticalSyncEnabled(window, sfTrue);
     return window;

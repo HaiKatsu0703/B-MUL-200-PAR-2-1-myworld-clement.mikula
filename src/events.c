@@ -13,7 +13,7 @@ void move_vertex_up(game_t *game)
         for (int j = 0; j < MAP_Y; j++) {
             if (sfMouse_getPositionRenderWindow(game->window).x < (game->map
             [i][j].x + TRANS_X + 20) && sfMouse_getPositionRenderWindow
-            (game->window).x > (game->map[i][j].x + TRANS_X - 20) && 
+            (game->window).x > (game->map[i][j].x + TRANS_X - 20) &&
             sfMouse_getPositionRenderWindow(game->window).y < (game->map[i]
             [j].y + TRANS_Y + 20) && sfMouse_getPositionRenderWindow
             (game->window).y > (game->map[i][j].y + TRANS_Y - 20)) {
@@ -29,7 +29,7 @@ void move_tiles_up(game_t *game)
         for (int j = 0; j < MAP_Y - 1; j++) {
             if (sfMouse_getPositionRenderWindow(game->window).x < (game->map[
                 i][j].x + TRANS_X + 20) && sfMouse_getPositionRenderWindow
-                (game->window).x > (game->map[i][j].x + TRANS_X - 20) && 
+                (game->window).x > (game->map[i][j].x + TRANS_X - 20) &&
                 sfMouse_getPositionRenderWindow(game->window).y < (game->map
                 [i][j].y + TRANS_Y + 20) && sfMouse_getPositionRenderWindow
                 (game->window).y > (game->map[i][j].y + TRANS_Y - 20)) {
@@ -48,7 +48,7 @@ void move_vertex_down(game_t *game)
         for (int j = 0; j < MAP_Y; j++) {
             if (sfMouse_getPositionRenderWindow(game->window).x < (game->map
             [i][j].x + TRANS_X + 100) && sfMouse_getPositionRenderWindow(
-                game->window).x > (game->map[i][j].x + TRANS_X - 100) && 
+                game->window).x > (game->map[i][j].x + TRANS_X - 100) &&
                 sfMouse_getPositionRenderWindow(game->window).y < (game->map
                 [i][j].y + TRANS_Y + 100) && sfMouse_getPositionRenderWindow
                 (game->window).y > (game->map[i][j].y + TRANS_Y - 100)) {

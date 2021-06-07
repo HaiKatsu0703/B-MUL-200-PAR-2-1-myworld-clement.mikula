@@ -30,9 +30,9 @@ sfVector2f project_iso_point(int x, int y, int z)
     sfVector2f d_point;
 
     d_point.x = cos(ANGLE_X * M_PI / 180) * x -
-     cos(ANGLE_X * M_PI / 180) * y;
+    cos(ANGLE_X * M_PI / 180) * y;
     d_point.y = sin(ANGLE_Y * M_PI / 180) * y +
-     sin(ANGLE_Y * M_PI / 180) * x - z;
+    sin(ANGLE_Y * M_PI / 180) * x - z;
     return d_point;
 }
 
